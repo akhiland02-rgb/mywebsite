@@ -833,39 +833,47 @@ h2{margin:16px 0 14px;font-size:clamp(38px,4.4vw,62px);line-height:1.02;letter-s
   .source-pedestal{width:310px;bottom:31px}
 }
 
-/* Work showcase — automatic website previews */
-.work-section{background:var(--dark);color:#fff;padding-bottom:82px}
-.work-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:34px}
+/* Work showcase — full-bleed editorial portfolio */
+.work-section{background:var(--dark);color:#fff;padding-bottom:62px}
+.work-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:26px}
 .work-head .section-heading{margin:0}.work-head .lead{color:#aeb6b0}
-.work-toggle{flex:none;color:#e9efe9;background:#222b24;border:1px solid #414b42;border-radius:999px;padding:11px 16px;font-size:12px;font-weight:600}
-.work-showcase{height:clamp(500px,54vw,680px);overflow:hidden;position:relative;border:1px solid #303a32;background:#151c17;border-radius:24px;padding:0 18px;isolation:isolate}
-.work-showcase:not(.work-static):after,.work-showcase:not(.work-static):before{content:"";position:absolute;left:0;right:0;height:34px;z-index:2;pointer-events:none}
-.work-showcase:not(.work-static):before{top:0;background:linear-gradient(#151c17,transparent)}
-.work-showcase:not(.work-static):after{bottom:0;background:linear-gradient(transparent,#151c17)}
-.work-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
-.work-column{min-width:0}.work-reel{animation:workRise var(--reel-duration,65s) linear infinite;will-change:transform}
-.work-set{display:flex;flex-direction:column;gap:16px;padding-bottom:16px}
-@keyframes workRise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-.work-tile{min-width:0;display:block;background:#252e27;border:1px solid #39433b;border-radius:15px;overflow:hidden;color:#fff}
-.work-browser{height:28px;background:#303a32;display:flex;align-items:center;gap:4px;padding:0 10px}
-.work-browser i{height:5px;width:5px;background:#aab5ac;border-radius:50%;display:block}.work-browser i:first-child{background:#80c900}
-.work-domain{font-size:10px;color:#cad2cb;margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.work-window{display:block;aspect-ratio:1.6;position:relative;overflow:hidden;background:#e6e9e1;isolation:isolate}
-.work-window img{position:absolute;top:0;left:0;width:100%;height:auto;max-width:none;display:block;z-index:1;transform:translateY(0);animation:workPagePan 13s ease-in-out infinite alternate;animation-delay:var(--page-delay,0s)}
-@keyframes workPagePan{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(calc(-1 * var(--page-travel,0px)))}}
-.work-placeholder{position:absolute;inset:0;display:grid;place-content:center;gap:7px;text-align:center;color:#344438;padding:12px;font-size:11px}
+.work-toggle{flex:none;color:#d1dccf;background:transparent;border:0;border-radius:0;padding:8px 0;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#workShowcase{width:100%;max-width:none;margin:0;padding:0;height:clamp(720px,69vw,1000px);overflow:hidden;position:relative;background:var(--dark);isolation:isolate;border:0;border-radius:0}
+.work-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.work-column{min-width:0}.work-reel{animation:workRise var(--reel-duration,30s) linear infinite;will-change:transform}
+.work-set{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+@keyframes workRise{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
+.work-tile{min-width:0;display:block;background:transparent;border:0;border-radius:0;overflow:hidden;color:#fff}
+.work-window{display:block;aspect-ratio:1.04;position:relative;overflow:hidden;background:#232d25;isolation:isolate}
+.work-window img{position:absolute;top:0;left:50%;width:100%;height:auto;max-width:none;display:block;z-index:1;transform:translate3d(-50%,0,0);opacity:0;transition:opacity .3s ease}
+.work-window img.work-ready{opacity:1;animation:workPagePan var(--pan-duration,7s) cubic-bezier(.45,0,.55,1) infinite alternate;animation-delay:var(--page-delay,0s);will-change:transform}
+@keyframes workPagePan{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(-50%,calc(-1 * var(--page-travel,0px)),0)}}
+.work-placeholder{position:absolute;inset:0;display:grid;place-content:center;gap:7px;text-align:center;color:#d8e4d7;padding:12px;font-size:11px}
 .work-placeholder strong{font-size:clamp(12px,2vw,18px)}
-.work-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;font-size:13px;font-weight:600;min-height:48px}
+.work-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px 10px;font-size:13px;font-weight:600;min-height:38px}
 .work-meta span:first-child{min-width:0;overflow-wrap:anywhere}.work-meta span:last-child{color:#b5eb68;flex:none}
 .work-tile:focus-visible,.work-toggle:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
 @media(hover:hover){.work-showcase:hover .work-reel,.work-showcase:hover img{animation-play-state:paused}}
 .work-showcase:focus-within .work-reel,.work-showcase:focus-within img{animation-play-state:paused}
-.work-showcase.work-static{overflow:auto;scrollbar-color:#627064 #151c17}
+#workShowcase.work-static{overflow:auto;scrollbar-color:#627064 var(--dark);scroll-behavior:smooth}
 .work-static .work-reel{animation:none;transform:none;will-change:auto}
 .work-static .work-set[aria-hidden="true"]{display:none}
-.work-static .work-window img{animation:none}
-@media(max-width:820px){.work-showcase{height:550px;padding:0 10px;border-radius:18px}.work-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.work-set{gap:10px;padding-bottom:10px}.work-browser{height:24px;padding:0 7px}.work-domain{font-size:8px}.work-meta{padding:9px;font-size:11px;min-height:42px}.work-tile{border-radius:11px}.work-window{aspect-ratio:1.12}}
-@media(max-width:560px){.work-showcase{height:470px}.work-head{align-items:flex-start;flex-direction:column}.work-meta{font-size:10px}}
+.work-static .work-window img.work-ready{animation:none}
+@media(max-width:820px){
+  #workShowcase{height:90vh;height:90svh;min-height:620px;max-height:1000px}
+  .work-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .work-set{gap:5px;padding-bottom:5px}
+  .work-window{aspect-ratio:.76}
+  .work-meta{padding:8px 6px 11px;font-size:11px;min-height:36px}
+  .work-head{align-items:flex-end;gap:12px;margin-bottom:18px}
+}
+@media(max-width:560px){
+  .work-section{padding-top:48px;padding-bottom:48px}
+  .work-head{align-items:flex-start;flex-direction:column;gap:8px}
+  .work-head h2{font-size:36px;margin:12px 0 9px}
+  .work-head .lead{font-size:14px}
+  .work-toggle{padding:3px 0;font-size:11px}
+}
 
 /* Services */
 .services-shell{display:grid;grid-template-columns:.72fr 1.28fr;gap:70px;align-items:start}
@@ -955,7 +963,7 @@ h2{margin:16px 0 14px;font-size:clamp(38px,4.4vw,62px);line-height:1.02;letter-s
   .order-popup{width:184px;padding:11px 12px}
   .order-popup.order-left{left:0;top:150px}
   .order-popup.order-right{right:0;top:276px}
-  .work-head{align-items:flex-start;flex-direction:column}
+  
   .services-side,.price-card,.process-card,.footer-form form{border-radius:22px}
   .service-row{grid-template-columns:42px 1fr;gap:10px;padding:22px 0}.service-row h3{font-size:21px}
   .result-row{min-height:90px;padding:18px 0}.result-number{font-size:44px}.result-label{font-size:10px;padding:6px 9px}
@@ -1322,24 +1330,24 @@ h2{margin:16px 0 14px;font-size:clamp(38px,4.4vw,62px);line-height:1.02;letter-s
 
 <section class="section work-section" id="work">
   <div class="container work-head">
-    <div class="section-heading"><div class="kicker">Selected work</div><h2>Real brands. Exceptional stores.</h2><p class="lead">Explore our Shopify projects across global markets.</p></div>
+    <div class="section-heading"><div class="kicker">Selected work</div><h2>Real brands. Exceptional stores.</h2><p class="lead">12 Shopify projects across global markets.</p></div>
     <button class="work-toggle" type="button" id="workToggle" aria-pressed="false">Pause showcase</button>
   </div>
   <div class="container work-showcase work-static" id="workShowcase" aria-label="Portfolio projects">
     <div class="work-columns" id="workColumns">
-      <a class="work-tile" href="https://www.ummeesnaturals.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-09.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">www.ummeesnaturals.com</span></span><span class="work-window"><span class="work-placeholder"><strong>Ummees Naturals</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Ummees Naturals</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://www.pranathi.store" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-10.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">www.pranathi.store</span></span><span class="work-window"><span class="work-placeholder"><strong>Pranathi Naturals</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Pranathi Naturals</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://suryasilksonline.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-11.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">suryasilksonline.com</span></span><span class="work-window"><span class="work-placeholder"><strong>Surya Silks</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Surya Silks</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://devamanthra.in" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-12.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">devamanthra.in</span></span><span class="work-window"><span class="work-placeholder"><strong>Deva Manthra</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Deva Manthra</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://thankamsherbal.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-13.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">thankamsherbal.com</span></span><span class="work-window"><span class="work-placeholder"><strong>Thankams Herbal</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Thankams Herbal</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://vibesqa.shop" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-01.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">vibesqa.shop</span></span><span class="work-window"><span class="work-placeholder"><strong>VibesQA</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>VibesQA</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://slimytea.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-02.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">slimytea.com</span></span><span class="work-window"><span class="work-placeholder"><strong>Slim-y Herbal Life</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Slim-y Herbal Life</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://acaciasports.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-03.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">acaciasports.com</span></span><span class="work-window"><span class="work-placeholder"><strong>Acacia Sports US</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Acacia Sports US</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://nayura.in" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-04.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">nayura.in</span></span><span class="work-window"><span class="work-placeholder"><strong>Nayura</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Nayura</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://aaronstastykitchen.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-05.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">aaronstastykitchen.com</span></span><span class="work-window"><span class="work-placeholder"><strong>Aaron&#x27;s Kitchen</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Aaron&#x27;s Kitchen</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://cultales.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-06.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">cultales.com</span></span><span class="work-window"><span class="work-placeholder"><strong>Cultales</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Cultales</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://acaciasports.ca" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-07.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">acaciasports.ca</span></span><span class="work-window"><span class="work-placeholder"><strong>Acacia Sports Canada</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Acacia Sports Canada</span><span aria-hidden="true">↗</span></span></a>
-      <a class="work-tile" href="https://kapdaclub.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-08.webp"><span class="work-browser" aria-hidden="true"><i></i><i></i><i></i><span class="work-domain">kapdaclub.com</span></span><span class="work-window"><span class="work-placeholder"><strong>Kapda Club</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Kapda Club</span><span aria-hidden="true">↗</span></span></a>
+      <a class="work-tile" href="https://www.ummeesnaturals.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-09.webp"><span class="work-window"><span class="work-placeholder"><strong>Ummees Naturals</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Ummees Naturals</span><span aria-hidden="true">↗</span></span></a>
+      <a class="work-tile" href="https://www.pranathi.store" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-10.webp"><span class="work-window"><span class="work-placeholder"><strong>Pranathi Naturals</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Pranathi Naturals</span><span aria-hidden="true">↗</span></span></a>
+      <a class="work-tile" href="https://suryasilksonline.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-11.webp"><span class="work-window"><span class="work-placeholder"><strong>Surya Silks</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Surya Silks</span><span aria-hidden="true">↗</span></span></a>
+      <a class="work-tile" href="https://devamanthra.in" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-12.webp"><span class="work-window"><span class="work-placeholder"><strong>Deva Manthra</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Deva Manthra</span><span aria-hidden="true">↗</span></span></a>
+
+      <a class="work-tile" href="https://vibesqa.shop" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-01.webp"><span class="work-window"><span class="work-placeholder"><strong>VibesQA</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>VibesQA</span><span aria-hidden="true">↗</span></span></a>
+      <a class="work-tile" href="https://slimytea.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-02.webp"><span class="work-window"><span class="work-placeholder"><strong>Slim-y Herbal Life</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Slim-y Herbal Life</span><span aria-hidden="true">↗</span></span></a>
+      <a class="work-tile" href="https://acaciasports.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-03.webp"><span class="work-window"><span class="work-placeholder"><strong>Acacia Sports US</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Acacia Sports US</span><span aria-hidden="true">↗</span></span></a>
+      <a class="work-tile" href="https://nayura.in" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-04.webp"><span class="work-window"><span class="work-placeholder"><strong>Nayura</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Nayura</span><span aria-hidden="true">↗</span></span></a>
+      <a class="work-tile" href="https://aaronstastykitchen.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-05.webp"><span class="work-window"><span class="work-placeholder"><strong>Aaron&#x27;s Kitchen</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Aaron&#x27;s Kitchen</span><span aria-hidden="true">↗</span></span></a>
+      <a class="work-tile" href="https://cultales.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-06.webp"><span class="work-window"><span class="work-placeholder"><strong>Cultales</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Cultales</span><span aria-hidden="true">↗</span></span></a>
+      <a class="work-tile" href="https://acaciasports.ca" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-07.webp"><span class="work-window"><span class="work-placeholder"><strong>Acacia Sports Canada</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Acacia Sports Canada</span><span aria-hidden="true">↗</span></span></a>
+      <a class="work-tile" href="https://kapdaclub.com" target="_blank" rel="noopener noreferrer" data-fallback="assets/work-08.webp"><span class="work-window"><span class="work-placeholder"><strong>Kapda Club</strong><span>Visit the live website ↗</span></span></span><span class="work-meta"><span>Kapda Club</span><span aria-hidden="true">↗</span></span></a>
     </div>
   </div>
 </section>
@@ -1729,7 +1737,7 @@ contactForm.addEventListener('submit',e=>{e.preventDefault();if(!contactForm.rep
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   let paused = reduced.matches;
   let observer;
-  const previewURL = url => 'https://image.thum.io/get/width/640/crop/1200/noanimate/' + url;
+  const previewURL = url => 'https://image.thum.io/get/width/800/crop/2400/noanimate/' + url;
   function addPreview(card) {
     if (card.querySelector('img')) return;
     const win = card.querySelector('.work-window');
@@ -1739,7 +1747,18 @@ contactForm.addEventListener('submit',e=>{e.preventDefault();if(!contactForm.rep
     img.referrerPolicy = 'no-referrer';
     let fallback = false;
     img.addEventListener('load', () => {
-      const update = () => img.style.setProperty('--page-travel', Math.max(0, img.getBoundingClientRect().height - win.clientHeight) + 'px');
+      const update = () => {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        const ratio = img.naturalWidth / img.naturalHeight;
+        // Keep the website's aspect ratio. If the source is short, crop only
+        // as much as needed to fill the taller preview, rather than stretching it.
+        const displayWidth = Math.max(win.clientWidth, win.clientHeight * ratio);
+        const travel = Math.max(0, displayWidth / ratio - win.clientHeight);
+        img.style.width = displayWidth + 'px';
+        img.style.setProperty('--page-travel', travel + 'px');
+        img.style.setProperty('--pan-duration', Math.max(5, Math.min(15, travel / 30)) + 's');
+      };
+      img.classList.add('work-ready');
       update();
       if ('ResizeObserver' in window) {
         const ro = new ResizeObserver(update);
@@ -1771,14 +1790,14 @@ contactForm.addEventListener('submit',e=>{e.preventDefault();if(!contactForm.rep
     columns.forEach((items,col) => {
       const column = document.createElement('div'); column.className = 'work-column';
       const reel = document.createElement('div'); reel.className = 'work-reel';
-      reel.style.setProperty('--reel-duration', (items.length * (small.matches ? 10 : 12) + col * 4) + 's');
+      reel.style.setProperty('--reel-duration', (items.length * (small.matches ? 5.4 : 7.4) + col * 1.8) + 's');
       for (let copy=0;copy<2;copy++) {
         const set = document.createElement('div'); set.className = 'work-set';
         if (copy) set.setAttribute('aria-hidden','true');
         items.forEach((original,i) => {
           const card = original.cloneNode(true);
           if(copy) card.tabIndex = -1;
-          card.style.setProperty('--page-delay', (-((col*2+i*3)%13))+'s');
+          card.style.setProperty('--page-delay', (-((col+i*2)%5))+'s');
           set.appendChild(card);
         });
         reel.appendChild(set);
@@ -1788,9 +1807,12 @@ contactForm.addEventListener('submit',e=>{e.preventDefault();if(!contactForm.rep
     updatePause();
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) { addPreview(entry.target); observer.unobserve(entry.target); }
-      }), {root:null,rootMargin:'400px 0px'});
-      grid.querySelectorAll('.work-tile').forEach(card => observer.observe(card));
+        if (entry.isIntersecting) {
+          grid.querySelectorAll('.work-tile').forEach(addPreview);
+          observer.disconnect();
+        }
+      }), {root:null,rootMargin:'700px 0px'});
+      observer.observe(root);
     } else grid.querySelectorAll('.work-tile').forEach(addPreview);
   }
   toggle.addEventListener('click', () => { paused = !paused; root.scrollTop = 0; updatePause(); });
